@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FoodHub | Cart</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="cart-page">
+
+  <!-- Navigation -->
+  <nav class="nav-bar">
+    <a href="index.html" class="btn btn-home" title="Home">
+      <i class="fa fa-home"></i>
+    </a>
+    <a href="menu.html" class="btn btn-back" title="Menu">
+      <i class="fa fa-arrow-left"></i>
+    </a>
+    <h1 class="cart-title">Your Cart</h1>
+  </nav>
+
+  <main class="cart-container">
+    <section id="cart-items" class="cart-items"></section>
+
+    <div class="cart-summary">
+      <h2>Total: $<span id="total">0.00</span></h2>
+      <button id="checkout" class="btn-checkout">Proceed to Checkout</button>
+      <button id="clearCart" class="btn-clear">Clear Cart</button>
+    </div>
+  </main>
+
+  <script>
+    // ===========================
+    // LOAD CART ITEMS
+    // ===========================
+    const cartItemsContainer = document.getElementById('cart-items');
+    const totalElement = document.getElementById('total');
+
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+    function renderCart() {
+      cartItemsContainer.innerHTML = '';
+
+      if (cart.length === 0) {
+        cartItemsContainer.innerHTML = `
+          <div class="empty-cart">
+            <i class="fa fa-shopping-cart"></i>
+            <p>Your cart is empty.</p>
+            <a href="menu.html" class="btn-continue">Go to Menu</a>
+          </div>
+        `;
+        totalElement.textContent = '0.00';
+        return;
+      }
+
+      let total = 0;
+
+      cart.forEach((item, index) => {
+        total += item.price;
+
+        const cartItem = document.createElement('div');
+        cartItem.classList.add('cart-item');
+
+        cartItem.innerHTML = `
+          <div class="item-info">
+            <h3>${item.name}</h3>
+            <p>$${item.price.toFixed(2)}</p>
+          </div>
+          <button class="btn-remove" data-index="${index}">
+            <i class="fa fa-trash"></i>
+          </button>
+        `;
+
+        cartItemsContainer.appendChild(cartItem);
+      });
+
+      totalElement.textContent = total.toFixed(2);
+    }
+
+    // ===========================
+    // REMOVE ITEM
+    // ===========================
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('.btn-remove')) {
+        const index = e.target.closest('.btn-remove').dataset.index;
+        cart.splice(index, 1);
+        localStorage.setItem('cart', JSON.stringify(cart));
+        renderCart();
+      }
+    });
+
+    // ===========================
+    // CLEAR CART
+    // ===========================
+    document.getElementById('clearCart').addEventListener('click', () => {
+      cart = [];
+      localStorage.setItem('cart', JSON.stringify(cart));
+      renderCart();
+    });
+
+    // ===========================
+    // CHECKOUT
+    // ===========================
+    document.getElementById('checkout').addEventListener('click', () => {
+      if (cart.length === 0) {
+        alert('Your cart is empty!');
+        return;
+      }
+      alert('Thank you for your order! (Checkout feature coming soon)');
+      cart = [];
+      localStorage.setItem('cart', JSON.stringify(cart));
+      renderCart();
+    });
+
+    // Initial Render
+    renderCart();
+  </script>
+</body>
+</html>

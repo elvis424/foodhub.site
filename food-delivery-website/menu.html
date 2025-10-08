@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FoodHub | Menu</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="menu-page">
+
+  <!-- Navigation -->
+  <nav class="nav-bar">
+    <a href="index.html" class="btn btn-home" title="Home">
+      <i class="fa fa-home"></i>
+    </a>
+    <button onclick="history.back()" class="btn btn-back" title="Go Back">
+      <i class="fa fa-arrow-left"></i>
+    </button>
+    <h1 class="menu-title">Our Menu</h1>
+  </nav>
+
+  <main class="menu-section" id="menu-section">
+    <!-- Categories will be dynamically injected here -->
+  </main>
+
+  <script>
+    // ===========================
+    // MENU DATA
+    // ===========================
+    const menuCategories = [
+      {
+        name: "Pizzas",
+        items: [
+          { name: "Cheesy Pizza", desc: "Loaded with mozzarella and basil.", price: 12.99, image: "images/cheesy.jpg" },
+          { name: "Pepperoni Pizza", desc: "Topped with crispy pepperoni and cheese.", price: 13.5, image: "images/pepperoni.jpg" },
+          { name: "BBQ Chicken Pizza", desc: "Grilled chicken, BBQ sauce & onions.", price: 14.25, image: "images/pizza-bbq.jpg" },
+          { name: "Veggie Supreme", desc: "Fresh peppers, olives & mushrooms.", price: 11.99, image: "images/veggie-pizza.jpg" },
+          { name: "Hawaiian", desc: "Ham, pineapple & mozzarella.", price: 13.75, image: "images/pizza-hawaiian.jpg" },
+          { name: "Margherita", desc: "Classic tomato, basil, & cheese.", price: 11.5, image: "images/pizza-margherita.jpg" },
+          { name: "Meat Lovers", desc: "Loaded with sausage, bacon & ham.", price: 15.5, image: "images/pizza-meat.jpg" },
+        ]
+      },
+      {
+        name: "Burgers",
+        items: [
+          { name: "Classic Burger", desc: "Juicy grilled patty with lettuce & tomato.", price: 10.5, image: "images/burger-classic.jpg" },
+          { name: "Cheese Burger", desc: "Melted cheese and crispy edges.", price: 11.0, image: "images/cheeseburger.jpg" },
+          { name: "Chicken Burger", desc: "Tender chicken with spicy mayo.", price: 9.75, image: "images/chicken-burger.jpg" },
+          { name: "Double Beef", desc: "Two juicy patties and melted cheddar.", price: 13.25, image: "images/burger-double.jpg" },
+          { name: "Bacon Burger", desc: "Crispy bacon and smoky sauce.", price: 12.5, image: "images/burger-bacon.jpg" },
+          { name: "BBQ Burger", desc: "BBQ sauce and caramelized onions.", price: 11.75, image: "images/burger-bbq.jpg" },
+          { name: "Spicy Jalapeño", desc: "Fiery kick with jalapeños & pepper jack.", price: 12.0, image: "images/burger-spicy.jpg" },
+          { name: "Veggie Burger", desc: "Healthy veggie patty with avocado.", price: 9.5, image: "images/burger-veggie.jpg" },
+        ]
+      },
+      {
+        name: "Salads",
+        items: [
+          { name: "Caesar Salad", desc: "Crisp romaine with creamy dressing.", price: 8.5, image: "images/salad.jpg" },
+          { name: "Grilled Chicken", desc: "Protein-rich, served with veggies.", price: 14.0, image: "images/grilled-chicken.jpg" },
+          { name: "Avocado Bowl", desc: "Wholesome & vibrant power meal.", price: 10.5, image: "images/avocado-bowl.jpg" },
+          { name: "Quinoa Salad", desc: "Superfood salad with lemon dressing.", price: 9.5, image: "images/salad-quinoa.jpg" },
+          { name: "Salmon Fillet", desc: "Grilled salmon with herbs & lemon.", price: 15.5, image: "images/salmon.jpg" },
+          { name: "Tofu Stir Fry", desc: "Asian-style tofu & veggies.", price: 11.25, image: "images/tofu.jpg" },
+          { name: "Vegan Wrap", desc: "Whole grain wrap with chickpeas.", price: 9.0, image: "images/wrap.jpg" },
+          { name: "Greek Salad", desc: "Feta cheese, olives & olive oil.", price: 8.75, image: "images/salad-greek.jpg" },
+          { name: "Buddha Bowl", desc: "Grain bowl with greens & avocado.", price: 10.75, image: "images/buddha-bowl.jpg" },
+        ]
+      }
+    ];
+
+    // ===========================
+    // RENDER MENU
+    // ===========================
+    const section = document.getElementById("menu-section");
+
+    menuCategories.forEach(category => {
+      const categoryBlock = document.createElement("section");
+      categoryBlock.classList.add("menu-category");
+
+      const title = document.createElement("h2");
+      title.classList.add("category-title");
+      title.textContent = category.name;
+
+      const container = document.createElement("div");
+      container.classList.add("menu-container");
+
+      category.items.forEach(item => {
+        const card = document.createElement("div");
+        card.classList.add("food-card");
+        card.innerHTML = `
+          <img src="${item.image}" alt="${item.name}">
+          <h3>${item.name}</h3>
+          <p>${item.desc}</p>
+          <p class="price">$${item.price.toFixed(2)}</p>
+          <button class="btn-add" data-item="${item.name}" data-price="${item.price}">
+            Add to Cart
+          </button>
+        `;
+        container.appendChild(card);
+      });
+
+      categoryBlock.appendChild(title);
+      categoryBlock.appendChild(container);
+      section.appendChild(categoryBlock);
+    });
+
+    // ===========================
+    // ADD TO CART
+    // ===========================
+    document.addEventListener("click", (e) => {
+      if (e.target.classList.contains("btn-add")) {
+        const btn = e.target;
+        const item = {
+          name: btn.dataset.item,
+          price: parseFloat(btn.dataset.price)
+        };
+
+        let cart = JSON.parse(localStorage.getItem("cart")) || [];
+        cart.push(item);
+        localStorage.setItem("cart", JSON.stringify(cart));
+
+        btn.textContent = "Added!";
+        btn.style.background = "#00fff0";
+        setTimeout(() => {
+          btn.textContent = "Add to Cart";
+          btn.style.background = "#00ffa3";
+        }, 1000);
+      }
+    });
+  </script>
+
+</body>
+</html>

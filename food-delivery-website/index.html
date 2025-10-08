@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Snacksprint | Fresh Meals Delivered Fast</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- =====================
+     NAVIGATION BAR
+===================== -->
+<header class="navbar">
+    <div class="logo">
+      <i class="fa fa-utensils"></i> Snacksprint
+    </div>
+  
+    <nav class="nav-links">
+      <a href="index.html" class="nav-item active"><i class="fa fa-home"></i> Home</a>
+      <a href="menu.html" class="nav-item"><i class="fa fa-list"></i> Menu</a>
+      <a href="cart.html" class="nav-item"><i class="fa fa-shopping-cart"></i> Cart</a>
+      <a href="contact.html" class="nav-item"><i class="fa fa-envelope"></i> Contact</a>
+    </nav>
+  </header>
+  
+    <header class="hero">
+        <!-- Background overlay -->
+        <div class="hero-bg"></div>
+      
+        <!-- Content -->
+        <div class="hero-content">
+          <h1>Delicious Food, Delivered Fast 🍕</h1>
+          <p>Order your favorite meals from top restaurants — quick, fresh, and glowing with flavor!</p>
+          <div class="hero-buttons">
+            <a href="menu.html" class="btn-primary">Order Now</a>
+            <a href="#about" class="btn-secondary">Learn More</a>
+          </div>
+        </div>
+      
+        <!-- Neon scroll indicator -->
+        <div class="scroll-indicator">
+          <i class="fa-solid fa-chevron-down"></i>
+        </div>
+      
+        <!-- Neon bubbles container -->
+        <div class="neon-bg"></div>
+            <!-- =====================
+     FOOTER SECTION
+===================== -->
+      </header>
+          <!-- =====================
+     FOOTER SECTION
+===================== -->
+<footer class="footer">
+    <div class="footer-content">
+      <h2 class="footer-logo"><i class="fa fa-utensils"></i> FoodHub</h2>
+      <p class="footer-tagline">Delivering happiness, one meal at a time.</p>
+  
+      <div class="social-links">
+        <a href="#" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
+        <a href="#" title="LinkedIn"><i class="fab fa-tiktok"></i></a>
+      </div>
+  
+      <p class="footer-copy">© 2025 steparacoze. All rights reserved.</p>
+    </div>
+  </footer>
+      
+ 
+    <!-- Floating Neon Particles -->
+    <canvas id="neonParticles"></canvas>
+  
+    <script>
+        const links = document.querySelectorAll('.nav-item');
+        links.forEach(link => {
+          if (link.href === window.location.href) {
+            link.classList.add('active');
+          }
+        });
+      </script>
+      
+  
+  <script src="script.js"></script>
+</body>
+</html>

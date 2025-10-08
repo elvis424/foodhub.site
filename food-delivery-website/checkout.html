@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FoodHub | Checkout</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="checkout-page">
+
+  <nav class="nav-bar">
+    <a href="index.html" class="btn btn-home" title="Home">
+      <i class="fa fa-home"></i>
+    </a>
+    <a href="menu.html" class="btn btn-back" title="Menu">
+      <i class="fa fa-arrow-left"></i>
+    </a>
+    <h1 class="checkout-title">Order Confirmation</h1>
+  </nav>
+
+  <main class="checkout-container">
+    <div id="checkout-content" class="checkout-content">
+      <div class="loading-spinner">
+        <div class="spinner"></div>
+        <p>Processing your order...</p>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // Simulate loading animation before showing success
+    setTimeout(() => {
+      const cart = JSON.parse(localStorage.getItem("cart")) || [];
+      const total = cart.reduce((sum, item) => sum + item.price, 0).toFixed(2);
+      localStorage.removeItem("cart"); // clear after checkout
+
+      document.getElementById("checkout-content").innerHTML = `
+        <div class="success-box">
+          <i class="fa fa-check-circle"></i>
+          <h2>Order Confirmed!</h2>
+          <p>Your delicious food is on the way 🍔🍕🍣</p>
+          <div class="order-summary">
+            <h3>Order Summary</h3>
+            ${cart.length > 0
+              ? `<ul>${cart.map(i => `<li>${i.name} - $${i.price.toFixed(2)}</li>`).join('')}</ul>`
+              : `<p>(No items found – cart was empty)</p>`}
+            <p class="total">Total: $${total}</p>
+          </div>
+          <div class="checkout-actions">
+            <a href="menu.html" class="btn-continue">Order More</a>
+            <a href="index.html" class="btn-checkout">Go Home</a>
+          </div>
+        </div>
+      `;
+    }, 2000);
+  </script>
+</body>
+</html>

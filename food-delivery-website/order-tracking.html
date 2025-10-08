@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FoodHub | Track Order</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="tracking-page">
+
+  <!-- Navigation -->
+  <nav class="nav-bar">
+    <a href="index.html" class="btn btn-home" title="Home">
+      <i class="fa fa-home"></i>
+    </a>
+    <a href="menu.html" class="btn btn-back" title="Menu">
+      <i class="fa fa-arrow-left"></i>
+    </a>
+    <h1 class="tracking-title">Track Your Order</h1>
+  </nav>
+
+  <main class="tracking-container">
+    <div class="tracking-box">
+      <h2>Your Order Status</h2>
+      <div class="progress-bar">
+        <div class="step active" data-step="1">
+          <i class="fa-solid fa-utensils"></i>
+          <p>Preparing</p>
+        </div>
+        <div class="step" data-step="2">
+          <i class="fa-solid fa-motorcycle"></i>
+          <p>Out for Delivery</p>
+        </div>
+        <div class="step" data-step="3">
+          <i class="fa-solid fa-house"></i>
+          <p>Delivered</p>
+        </div>
+        <div class="progress-line"></div>
+      </div>
+
+      <p class="tracking-msg" id="tracking-msg">Your food is being prepared...</p>
+
+      <div class="tracking-actions">
+        <a href="index.html" class="btn-home">Go Home</a>
+        <a href="menu.html" class="btn-checkout">Order Again</a>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // ===========================
+    // ORDER TRACKING SIMULATION
+    // ===========================
+    const steps = document.querySelectorAll('.step');
+    const msg = document.getElementById('tracking-msg');
+    const progressLine = document.querySelector('.progress-line');
+
+    const messages = [
+      "Your food is being prepared...",
+      "Your order is on the way 🚗💨",
+      "Delivered! Enjoy your meal 🍕✨"
+    ];
+
+    let currentStep = 0;
+
+    const updateProgress = () => {
+      steps.forEach((step, index) => {
+        step.classList.toggle('active', index <= currentStep);
+      });
+
+      progressLine.style.width = `${(currentStep / (steps.length - 1)) * 100}%`;
+      msg.textContent = messages[currentStep];
+    };
+
+    const nextStep = () => {
+      if (currentStep < steps.length - 1) {
+        currentStep++;
+        updateProgress();
+      }
+    };
+
+    // Simulate automatic progress
+    setTimeout(nextStep, 3000);
+    setTimeout(nextStep, 6000);
+  </script>
+</body>
+</html>
